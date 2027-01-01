@@ -1,8 +1,12 @@
 # SentinelTrack — Smart Object Removal
 
+**Binôme — Jasser Zormati et Oussama Sghir** · École Polytechnique de Sousse · 2026/2027
+
+[Rapport technique (PDF)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.3/Rapport_SentinelTrack.pdf) · [Vidéo de démonstration (MP4)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.3/Demo_SentinelTrack.mp4) · [Présentation (PDF)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.3/Soutenance_Smart_Object_Removal.pdf)
+
 Application locale de surveillance d’objets pour le sujet 4, proposition 2.1. L’opérateur désigne un objet détecté et sa zone. SentinelTrack conserve sa trajectoire, différencie une sortie observée d’une perte de visibilité et journalise le retour. Une alerte appelle une vérification humaine.
 
-**[Voir la démonstration sur vidéo réelle (2 min 06 s)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.2/Demo_SentinelTrack.mp4)** · **[Extrait de 28 s](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.2/Essai_reel_SentinelTrack.mp4)** · [Lecture sur GitHub](demo/essai-reel/Essai_reel_SentinelTrack.mp4) · [Analyse PDF](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.2/Annexe_Essai_Reel.pdf)
+**[Voir la démonstration sur vidéo réelle (2 min 06 s)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.3/Demo_SentinelTrack.mp4)** · **[Extrait de 28 s](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.3/Essai_reel_SentinelTrack.mp4)** · [Lecture sur GitHub](demo/essai-reel/Essai_reel_SentinelTrack.mp4) · [Analyse PDF](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.3/Annexe_Essai_Reel.pdf)
 
 [![SentinelTrack suit la tasse au moment où une main la soulève du plateau](demo/essai-reel/sortie.jpg)](demo/essai-reel/Essai_reel_SentinelTrack.mp4)
 
@@ -18,7 +22,7 @@ Sur ces 293 images, le suivi par recouvrement seul détecte la sortie et la disp
 
 ![Journal de la tasse n° 1 avec la sortie, la disparition et le retour](demo/essai-reel/journal.jpg)
 
-[Version et documents](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/tag/v1.0.2) · [Tests](TEST_REPORT.md) · [Données](docs/DATA.md)
+[Version et documents](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/tag/v1.0.3) · [Tests](TEST_REPORT.md) · [Données](docs/DATA.md)
 
 ## Installation Windows
 
@@ -73,10 +77,10 @@ La deuxième mesure exige le profil CUDA. Vérifier le champ device. Pour régé
 
 Neuf scènes simulées partagent un générateur. Une occultation longue produit une fausse alerte. Ce banc ne mesure pas la généralisation à une salle réelle. Les objets identiques, l’éclairage changeant, les déplacements de caméra et les petites cibles peuvent perturber l’identité. Le floutage reste imparfait. Obtenir les accords nécessaires et limiter la conservation locale. Aucun transfert automatique.
 
-[Démonstration commentée sur vidéo réelle (2 min 06 s)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.2/Demo_SentinelTrack.mp4)
+[Démonstration commentée sur vidéo réelle (2 min 06 s)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.3/Demo_SentinelTrack.mp4)
 
 ## Provenance et licence
 
-Projet préparé pour Jasser Zormati avec assistance de Codex. Aucun rôle individuel de développement, coéquipier ou accord pédagogique ne peut être attesté par ces fichiers. Le binôme doit documenter ses interventions réelles et réserver une vidéo inédite pour la soutenance.
+Le binôme a bénéficié de l’assistance de Codex pour le code, les essais automatisés et les supports.
 
 Distribution AGPL-3.0, voir LICENSE et [sources et droits](docs/DATA.md). Les dépendances conservent leurs licences. Références techniques : [YOLO11](https://docs.ultralytics.com/models/yolo11/), [YOLOv8](https://docs.ultralytics.com/models/yolov8/), [RT-DETR](https://docs.ultralytics.com/models/rtdetr/), [ByteTrack](https://arxiv.org/abs/2110.06864), [BoT-SORT](https://arxiv.org/abs/2206.14651), [Deep SORT](https://arxiv.org/abs/1703.07402). Les trois derniers sont étudiés à titre comparatif. L’association implémentée est spécifique à ce projet.

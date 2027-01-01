@@ -2,7 +2,7 @@
 |PDF|Exigence et réalisation|Emplacement et preuve|État final|
 |---|---|---|---|
 |1.1–1.2, 2.1, 4.5|Suivi avec décision de retrait|src, tests de séquence|Vérifié en simulation et sur vidéo externe, test_complete et results/exit.png|
-|3.1|Binôme, accord préalable, discuter tout changement majeur, contributions aux choix, code et essais|Justificatifs étudiants|non fournis|
+|3.1|Binôme, accord préalable, discuter tout changement majeur, contributions aux choix, code et essais|Jasser Zormati et Oussama Sghir|Binôme identifié. Contributions individuelles et accord préalable à confirmer|
 |3.2, 5.1|Cadrage, objectifs, scénarios, comparaison, faisabilité, données. Pas de nouvelle séance du 6 novembre|Rapport et diapositives|Vérifié, rapport p. 3–12 et diapositives 2–13|
 |4.1|Vidéo ou caméra, détection, suivi, métier, annotations, interface|main.py, démo|Vérifié sur fichier et essai caméra bref, TEST_REPORT.md|
 |4.2|Python modulaire reproductible, matériel, modèle préentraîné justifié, adaptation motivée uniquement|README, install.bat|Vérifié, deux profils installés, modèle préentraîné sans ajustement|
