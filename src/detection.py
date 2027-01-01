@@ -12,6 +12,9 @@ import onnxruntime as ort
 
 MODEL = Path(__file__).resolve().parents[1] / "models/yolo11n.onnx"
 FR = {
+    59: "Lit",
+    43: "Couteau",
+    44: "Cuillère",
     60: "Table",
     24: "Sac à dos",
     26: "Sac à main",

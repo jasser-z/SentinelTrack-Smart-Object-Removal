@@ -1,4 +1,12 @@
-# Vérification locale du 1er janvier 2027
+# Vérification de la version 1.0.1
+
+Le 1er janvier 2027, les 25 tests de run_tests.bat ont réussi. Les deux nouveaux contrôles vérifient les limites et collisions des annotations ainsi que les libellés du panneau à 1 280 × 720, 1 366 × 768 et 1 440 × 900. Le défilement donne accès au contenu sur les petits écrans.
+
+Relecture CUDA de la prise de Cup of Couple (Pexels 7303563) sans modification du détecteur ni des seuils. Le journal conserve la sortie à 2,96 s, la critique à 5,80 s et le retour à 8,56 s. Les contrôles de hauteur des textes passent pendant les 293 images. Les compteurs de cadence de la capture incluent le coût de la sauvegarde des images. Voir demo/essai-reel pour les temps source et la comparaison CPU.
+
+Les deux vidéos de la version 1.0.1 sont en H.264 1920 × 1080. Le film commenté dure 125,73 s (3 772 images, 30 i/s). L’extrait dure 27,52 s (688 images, 25 i/s). Le montage ralentit la lecture. Ce cas externe est distinct de la vidéo étudiante inédite exigée.
+
+## Archives des essais de la version 1.0.0
 
 Windows 10 Pro, Intel Core i7-13620H, RTX 4060 Laptop 8 Go, pilote 621.47. Python 3.11.9 CPU et 3.11.15 CUDA, OpenCV 4.11.0.86, ONNX Runtime 1.22.0, PySide6 Essentials 6.8.3.
 

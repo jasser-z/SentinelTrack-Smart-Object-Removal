@@ -76,8 +76,42 @@ def advance(tracks, ds, t, hybrid=True):
     return events
 
 
+def tag(image, text, x, y, background, occupied):
+    """Keep the whole label inside the frame, including at the right edge."""
+    h, w = image.shape[:2]
+    clean = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    scale = min(
+        0.62, max(0.1, (w - 14) / max(1, cv2.getTextSize(clean, 0, 1, 2)[0][0]))
+    )
+    (tw, th), base = cv2.getTextSize(clean, 0, scale, 2)
+    width, height = tw + 14, th + base + 10
+    left = max(0, min(x, w - width))
+    top = max(0, min(y - height, h - height))
+    # Reserve earlier labels and the clock. Prefer nearby rows for conflicts.
+    rows = [top] + sorted(
+        range(0, h - height + 1, height + 3), key=lambda row: abs(row - top)
+    )
+    for row in rows:
+        if all(
+            left + width <= a or left >= c or row + height <= b or row >= d
+            for a, b, c, d in occupied
+        ):
+            top = row
+            break
+    else:
+        return
+    occupied.append((left, top, left + width, top + height))
+    cv2.rectangle(
+        image, (left, top), (left + width - 1, top + height - 1), background, -1
+    )
+    cv2.putText(
+        image, clean, (left + 7, top + th + 5), 0, scale, (30, 23, 10), 2, cv2.LINE_AA
+    )
+
+
 def overlay(frame, t, zones, ds, tracks, names, points=()):
     f = frame.copy()
+    tags = []
     cyan = (227, 209, 55)
     for name, pts in zones.items():
         shape = np.array(pts, np.int32)
@@ -85,16 +119,7 @@ def overlay(frame, t, zones, ds, tracks, names, points=()):
         cv2.fillPoly(mask, [shape], cyan)
         cv2.addWeighted(mask, 0.09, f, 0.91, 0, f)
         cv2.polylines(f, [shape], True, cyan, 2, cv2.LINE_AA)
-        cv2.putText(
-            f,
-            name.encode("ascii", "replace").decode(),
-            (pts[0][0] + 7, pts[0][1] + 23),
-            0,
-            0.6,
-            (56, 60, 22),
-            2,
-            cv2.LINE_AA,
-        )
+        tags.append((name, pts[0][0], max(pt[1] for pt in pts) + 34, cyan))
     if points:
         for p in points:
             cv2.circle(f, p, 5, cyan, -1)
@@ -103,16 +128,7 @@ def overlay(frame, t, zones, ds, tracks, names, points=()):
         if any(a.box == b and not a.misses for a in tracks):
             continue
         cv2.rectangle(f, b[:2], b[2:], (255, 218, 137), 2)
-        cv2.putText(
-            f,
-            f"{names[k]} {s:.0%}".encode("ascii", "replace").decode(),
-            (b[0], max(21, b[1] - 7)),
-            0,
-            0.6,
-            (50, 42, 28),
-            2,
-            cv2.LINE_AA,
-        )
+        tags.append((f"{names[k]} {s:.0%}", b[0], b[1], (255, 218, 137)))
     for a in tracks:
         color = (
             (87, 74, 252)
@@ -125,23 +141,10 @@ def overlay(frame, t, zones, ds, tracks, names, points=()):
         if not a.misses:
             cv2.rectangle(f, (x, y), (r, d), color, 3)
         label = f"#{a.id} " + (a.state if a.misses else f"{a.conf:.0%}")
-        cv2.rectangle(
-            f,
-            (x, max(0, y - 29)),
-            (min(f.shape[1], x + 18 + 12 * len(label)), max(29, y)),
-            color,
-            -1,
-        )
-        cv2.putText(
-            f,
-            unicodedata.normalize("NFD", label).encode("ascii", "ignore").decode(),
-            (x + 6, max(21, y - 8)),
-            0,
-            0.56,
-            (40, 28, 10),
-            2,
-            cv2.LINE_AA,
-        )
+        tags.append((label, x, y, color))
+    occupied = [(0, 0, 150, 46)]
+    for args in reversed(tags):
+        tag(f, *args, occupied)
     cv2.rectangle(f, (12, 12), (145, 44), (42, 29, 13), -1)
     cv2.putText(
         f, "T + %06.2f s" % t, (22, 34), 0, 0.54, (250, 242, 230), 1, cv2.LINE_AA

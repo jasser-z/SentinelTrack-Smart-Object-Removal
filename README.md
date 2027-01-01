@@ -2,7 +2,7 @@
 
 Application locale de surveillance d’objets pour le sujet 4, proposition 2.1. L’opérateur désigne un objet détecté et sa zone. SentinelTrack conserve sa trajectoire, différencie une sortie observée d’une perte de visibilité et journalise le retour. Une alerte appelle une vérification humaine.
 
-**[Voir la démonstration sur vidéo réelle (28 s)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.0/Essai_reel_SentinelTrack.mp4)** · [Lecture sur GitHub](demo/essai-reel/Essai_reel_SentinelTrack.mp4) · [Analyse PDF](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.0/Annexe_Essai_Reel.pdf)
+**[Voir la démonstration sur vidéo réelle (2 min 06 s)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.1/Demo_SentinelTrack.mp4)** · **[Extrait de 28 s](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.1/Essai_reel_SentinelTrack.mp4)** · [Lecture sur GitHub](demo/essai-reel/Essai_reel_SentinelTrack.mp4) · [Analyse PDF](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.1/Annexe_Essai_Reel.pdf)
 
 [![SentinelTrack suit la tasse au moment où une main la soulève du plateau](demo/essai-reel/sortie.jpg)](demo/essai-reel/Essai_reel_SentinelTrack.mp4)
 
@@ -18,7 +18,7 @@ Sur ces 293 images, le suivi par recouvrement seul détecte la sortie et la disp
 
 ![Journal de la tasse n° 1 avec la sortie, la disparition et le retour](demo/essai-reel/journal.jpg)
 
-[Version et documents](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/tag/v1.0.0) · [Tests](TEST_REPORT.md) · [Données](docs/DATA.md)
+[Version et documents](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/tag/v1.0.1) · [Tests](TEST_REPORT.md) · [Données](docs/DATA.md)
 
 ## Installation Windows
 
@@ -35,13 +35,13 @@ Le profil CPU est portable. Pour une carte NVIDIA avec pilote CUDA 12 compatible
 ## Rejouer le suivi de la tasse
 
 1. Télécharger le [clip original de 11,72 s](https://videos.pexels.com/video-files/7303563/7303563-hd_1080_1920_25fps.mp4) et choisir **Ouvrir une vidéo**. Le film de démonstration montre déjà les annotations.
-2. Garder les réglages hybrides à 640 px, avec une confiance minimale de 0,25. Cliquer sur **＋**, nommer la zone « Plateau » et tracer un rectangle autour de la tasse au repos. Les coins du test sont (188, 530) et (374, 758) dans le repère 506 × 900.
+2. Garder les réglages hybrides à 640 px, avec une confiance minimale de 0,25. Cliquer sur **+ Zone**, nommer la zone « Plateau » et tracer un rectangle autour de la tasse au repos. Les coins du test sont (188, 530) et (374, 758) dans le repère 506 × 900.
 3. Valider, sélectionner la tasse et démarrer. Dans **Incidents**, comparer les heures au [journal du test](demo/essai-reel/incidents.csv).
 
 ## Scénario simulé facultatif hors ligne
 
 1. Cliquer sur **Démo** ou ouvrir un fichier MP4, AVI, MKV ou MOV décodable par OpenCV. **Caméra** utilise le périphérique 0. La première image attend la configuration.
-2. Cliquer sur **＋**. Donner un nom puis choisir deux coins opposés ou les sommets d’un polygone simple. Pour la démo, inclure la bouteille et laisser le tiers droit hors zone. Valider. Les paramètres Absence et Grâce se sauvegardent par zone et résolution. Vérifier la géométrie à chaque changement de caméra.
+2. Cliquer sur **+ Zone**. Donner un nom puis choisir deux coins opposés ou les sommets d’un polygone simple. Pour la démo, inclure la bouteille et laisser le tiers droit hors zone. Valider. Les paramètres Absence et Grâce se sauvegardent par zone et résolution. Vérifier la géométrie à chaque changement de caméra.
 3. En mode Sélection, cliquer sur la bouteille. Répéter pour d’autres biens visibles dans la zone active. Démarrer. Pour une cible arrivant plus tard, mettre en pause avant le clic. La zone se renomme avec le champ de texte et **Valider**. Libérer ses objets avant suppression.
 4. Examiner la sortie, la disparition et le retour. Arrêter pour finaliser le MP4. Réinitialiser rouvre la source et demande de sélectionner de nouveau les biens.
 5. **Incidents** permet de filtrer, acquitter, consulter les preuves et exporter la sélection filtrée en PDF, JSON ou CSV. **Statistiques** compare les sessions. F11 active le plein écran. Les réglages incluent seuil, résolution, association, son, thème et floutage frontal.
@@ -73,7 +73,7 @@ La deuxième mesure exige le profil CUDA. Vérifier le champ device. Pour régé
 
 Neuf scènes simulées partagent un générateur. Une occultation longue produit une fausse alerte. Ce banc ne mesure pas la généralisation à une salle réelle. Les objets identiques, l’éclairage changeant, les déplacements de caméra et les petites cibles peuvent perturber l’identité. Le floutage reste imparfait. Obtenir les accords nécessaires et limiter la conservation locale. Aucun transfert automatique.
 
-[Vidéo du scénario simulé pour les tests reproductibles](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.0/Demo_SentinelTrack.mp4)
+[Démonstration commentée sur vidéo réelle (2 min 06 s)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.1/Demo_SentinelTrack.mp4)
 
 ## Provenance et licence
 

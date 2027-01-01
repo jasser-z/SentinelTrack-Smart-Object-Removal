@@ -37,6 +37,8 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
+    QScrollArea,
+    QSizePolicy,
     QStackedWidget,
     QTableWidget,
     QTableWidgetItem,
@@ -54,7 +56,7 @@ STYLE = """
 QWidget{background:#0b1220;color:#e5edf9;font:14px 'Segoe UI'}
 QWidget#panel,QTableWidget{background:#121f32;border:1px solid #26374c;border-radius:12px}
 QLabel,QCheckBox{background:transparent;border:none}
-QLabel#brand{font:700 25px 'Segoe UI';color:#58e2db}
+QLabel#objectState{font:600 16px "Segoe UI"}\nQLabel#brand{font:700 25px 'Segoe UI';color:#58e2db}
 QLabel#title{font:600 19px 'Segoe UI'}
 QLabel#muted{color:#9aaec7;font-size:13px}
 QLabel#metric{font:600 21px 'Segoe UI'}
@@ -62,8 +64,9 @@ QPushButton,QComboBox,QLineEdit,QDoubleSpinBox{border:1px solid #314660;border-r
 QPushButton:hover{background:#28476a;border-color:#50ccd3}
 QPushButton:checked,QPushButton#primary{background:#53ded4;color:#071d28;font-weight:700}
 QPushButton:disabled{color:#7f91ab;background:#162338}
+QComboBox,QDoubleSpinBox{padding:6px 5px}
 QHeaderView::section{background:#1c3048;color:#b6c9e3;padding:10px;border:none}
-QTableWidget{selection-background-color:#225782;gridline-color:#263951}
+QTableWidget{selection-color:#ffffff;selection-background-color:#225782;gridline-color:#263951}
 QProgressBar{border:none;background:#26384e;max-height:5px}
 QProgressBar::chunk{background:#53ded4}
 QToolTip{color:white;background:#17283c}
@@ -112,7 +115,7 @@ def table(layout, headers):
     v = QTableWidget(0, len(headers))
     v.setHorizontalHeaderLabels(headers)
     v.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
-    v.horizontalHeader().setSectionResizeMode(len(headers) - 1, QHeaderView.Stretch)
+    v.horizontalHeader().setStretchLastSection(False)
     v.verticalHeader().hide()
     v.setSelectionBehavior(QAbstractItemView.SelectRows)
     v.setEditTriggers(QAbstractItemView.NoEditTriggers)
@@ -238,6 +241,7 @@ class Window(QMainWindow):
         self.status = label(
             "Prêt   •   Traitement local   /   Aucune transmission réseau", "muted"
         )
+        self.status.setWordWrap(True)
         root.addWidget(self.status)
         self.build_settings()
         self.build_live()
@@ -304,6 +308,10 @@ class Window(QMainWindow):
             ):
                 s = s.replace(a, b)
         self.setStyleSheet(s)
+        # Reserve enough height before the first change of state or selected object.
+        for field, lines in ((self.detail, 4), (self.alert, 3), (self.hint, 2)):
+            field.ensurePolished()
+            field.setMinimumHeight(lines * field.fontMetrics().lineSpacing() + 8)
 
     def build_settings(self):
         v = self.page(3)
@@ -363,10 +371,12 @@ class Window(QMainWindow):
     def build_live(self):
         v = self.page(0)
         self.sourceLabel = label("Aucune source", "title")
+        self.sourceLabel.setWordWrap(True)
+        self.sourceLabel.setMinimumWidth(380)
+        self.sourceLabel.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
         line(
             v,
             self.sourceLabel,
-            None,
             button("Ouvrir une vidéo", self.browse, True),
             button("Caméra", lambda: self.load(0)),
             button("Démo", lambda: self.load(str(DEMO))),
@@ -407,23 +417,34 @@ class Window(QMainWindow):
             None,
             button("Exporter la vidéo", self.video),
         )
-        side = panel(body)
-        side.parentWidget().setFixedWidth(350)
+        self.sidebar = QScrollArea()
+        self.sidebar.setWidgetResizable(True)
+        self.sidebar.setFixedWidth(398)
+        self.sidebar.setFrameShape(QScrollArea.NoFrame)
+        self.sidebar.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        container = QWidget()
+        container.setObjectName("panel")
+        side = QVBoxLayout(container)
+        side.setContentsMargins(15, 12, 15, 12)
+        side.setSpacing(8)
+        side.setSizeConstraint(QVBoxLayout.SetMinAndMaxSize)
+        self.sidebar.setWidget(container)
+        body.addWidget(self.sidebar)
         line(
             side,
             label("Zones de surveillance", "title"),
             None,
-            button("＋", self.newzone),
+            button("+ Zone", self.newzone),
         )
         self.zone = QComboBox()
-        self.zone.setMinimumWidth(134)
+        self.zone.setMinimumWidth(153)
         self.zone.currentTextChanged.connect(self.zonechange)
         self.name = QLineEdit()
         self.name.setMaxLength(25)
         self.name.setPlaceholderText("Nom de zone")
         line(side, self.zone, self.name)
         self.shape = QComboBox()
-        self.shape.setMinimumWidth(132)
+        self.shape.setMinimumWidth(144)
         self.shape.addItems(["Rectangle", "Polygone", "Sélection"])
         self.shape.setCurrentIndex(2)
         self.shape.currentIndexChanged.connect(self.drawmode)
@@ -449,10 +470,11 @@ class Window(QMainWindow):
             self.grace,
         )
         self.hint = label(
-            "＋ puis deux coins ou les sommets. Validez et cliquez sur un objet détecté.",
+            "+ Zone puis deux coins ou les sommets. Validez et cliquez sur un objet détecté.",
             "muted",
         )
         self.hint.setWordWrap(True)
+        self.hint.setMinimumHeight(42)
         side.addWidget(self.hint)
         line(
             side,
@@ -463,12 +485,14 @@ class Window(QMainWindow):
         self.objects = QComboBox()
         self.objects.currentIndexChanged.connect(lambda: self.indicators())
         side.addWidget(self.objects)
-        self.detail = label("Aucun objet sélectionné")
+        self.detail = label("Aucun objet sélectionné", "objectState")
         self.detail.setWordWrap(True)
+        self.detail.setMinimumHeight(84)
         side.addWidget(self.detail)
         side.addStretch()
         self.alert = label("En attente de surveillance")
         self.alert.setWordWrap(True)
+        self.alert.setMinimumHeight(66)
         side.addWidget(self.alert)
         self.perf = label("Débit • images par seconde", "muted")
         side.addWidget(self.perf)
@@ -737,6 +761,7 @@ class Window(QMainWindow):
             self.lastwall = 0
         else:
             self.paused = time.monotonic()
+        self.draw()
 
     def poll(self):
         try:
@@ -795,7 +820,7 @@ class Window(QMainWindow):
             stems.append(self.store.event(t, a, self.net.names[a.cls], level, msg))
             self.alert.setText(f"{level.upper()}   /   #{a.id}   •   {t:.2f} s\n" + msg)
             self.alert.setStyleSheet(
-                "font-weight:600;color:"
+                "font-size:16px;font-weight:600;color:"
                 + {"Critique": "#ff627b", "Attention": "#ffb956", "Info": "#37cf9d"}[
                     level
                 ]
@@ -864,7 +889,7 @@ class Window(QMainWindow):
                 self.frame,
                 self.t,
                 self.zones,
-                self.ds,
+                [] if self.playing and self.tracks else self.ds,
                 self.tracks,
                 self.net.names,
                 self.points,
@@ -980,7 +1005,7 @@ class Window(QMainWindow):
             return
         k = self.zone.currentText()
         if not k:
-            self.status.setText("Créez une zone avec le bouton ＋")
+            self.status.setText("Créez une zone avec le bouton + Zone")
             return
         for d in sorted(
             self.ds, key=lambda d: np.linalg.norm(np.subtract(center(d[2]), p))
