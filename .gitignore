@@ -10,3 +10,4 @@ FINAL_SUBMISSION/
 .env
 .pytest_cache/
 .ruff_cache/
+.cpu/
