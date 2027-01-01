@@ -4,7 +4,7 @@ Le 1er janvier 2027, les 25 tests de run_tests.bat ont réussi. Les deux nouveau
 
 Relecture CUDA de la prise de Cup of Couple (Pexels 7303563) sans modification du détecteur ni des seuils. Le journal conserve la sortie à 2,96 s, la critique à 5,80 s et le retour à 8,56 s. Les contrôles de hauteur des textes passent pendant les 293 images. Les compteurs de cadence de la capture incluent le coût de la sauvegarde des images. Voir demo/essai-reel pour les temps source et la comparaison CPU.
 
-Les deux vidéos de la version 1.0.1 sont en H.264 1920 × 1080. Le film commenté dure 125,73 s (3 772 images, 30 i/s). L’extrait dure 27,52 s (688 images, 25 i/s). Le montage ralentit la lecture. Ce cas externe est distinct de la vidéo étudiante inédite exigée.
+Les deux vidéos de la version 1.0.1 sont en H.264 1920 × 1080. Le film commenté dure 125,73 s (3 772 images, 30 i/s). L’extrait dure 27,52 s (688 images, 25 i/s). Le montage ralentit la lecture. Pour tester la généralisation en salle, utiliser une autre vidéo, restée hors des essais.
 
 ## Archives des essais de la version 1.0.0
 
