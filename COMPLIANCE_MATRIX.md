@@ -1,16 +1,25 @@
 # Matrice de conformité
-|PDF|Exigence et moyen prévu|Emplacement et preuve à vérifier|État initial|
+|PDF|Exigence et réalisation|Emplacement et preuve|État final|
 |---|---|---|---|
-|1.1–1.2, 2.1, 4.5|Suivi avec décision de retrait|src, tests de séquence|prévu|
+|1.1–1.2, 2.1, 4.5|Suivi avec décision de retrait|src, tests de séquence|Vérifié en simulation, test_complete et results/exit.png|
 |3.1|Binôme, accord préalable, discuter tout changement majeur, contributions aux choix, code et essais|Justificatifs étudiants|non fournis|
-|3.2, 5.1|Cadrage, objectifs, scénarios, comparaison, faisabilité, données. Pas de nouvelle séance du 6 novembre|Rapport et diapositives|prévu|
-|4.1|Vidéo ou caméra, détection, suivi, métier, annotations, interface|main.py, démo|prévu|
-|4.2|Python modulaire reproductible, matériel, modèle préentraîné justifié, adaptation motivée uniquement|README, install.bat|prévu|
-|4.3, 5.2|Sources, conditions, droits, annotations vérifiées, séparation, référence, optimisations, mesures et erreurs|experiments, results|prévu|
+|3.2, 5.1|Cadrage, objectifs, scénarios, comparaison, faisabilité, données. Pas de nouvelle séance du 6 novembre|Rapport et diapositives|Vérifié, rapport p. 3–11 et diapositives 2–13|
+|4.1|Vidéo ou caméra, détection, suivi, métier, annotations, interface|main.py, démo|Vérifié sur fichier et essai caméra bref, TEST_REPORT.md|
+|4.2|Python modulaire reproductible, matériel, modèle préentraîné justifié, adaptation motivée uniquement|README, install.bat|Vérifié, deux profils installés, modèle préentraîné sans ajustement|
+|4.3, 5.2|Sources, conditions, droits, annotations vérifiées, séparation, référence, optimisations, mesures et erreurs|experiments, results|Partiel, docs/DATA.md et résultats CPU/CUDA vérifiés sur simulation|
 |4.4, 5.3, 6.4|Tester interface, robustesse et vidéo étudiante réelle inédite sans modification ni apprentissage, configuration permise|Essai en salle|prise manquante|
-|6.1|Dépôt complet, dépendances, résultats, reproduction|GitHub et README|prévu|
-|6.2|Film fonctionnel du suivi et scénario|MP4|prévu|
-|6.3|Documentation technique et slides recommandées|PDF, DOCX, PPTX|prévu|
+|6.1|Dépôt complet, dépendances, résultats, reproduction|GitHub et README|Vérifié, dépôt jasser-z/SentinelTrack-Smart-Object-Removal et tests GitHub Actions|
+|6.2|Film fonctionnel du suivi et scénario|MP4|Vérifié, Demo_SentinelTrack.mp4 capturé dans Qt sur scène synthétique|
+|6.3|Documentation technique et slides recommandées|PDF, DOCX, PPTX|Vérifié, 14 pages et 14 diapositives avec notes|
 |7|Classroom seul le 1er janvier 2027, tous livrables ou liens accessibles, −1 point par jour|Remise personnelle|à faire|
 |8.1–8.2|Semaine des examens, présence obligatoire des deux, questions individuelles, notes différenciées, absence 0/20 sauf justification acceptée|Soutenance, date à communiquer|à venir|
-|8.3|Robustesse, suivi stable, code, évaluation critique et originalité|Tests, preuves et analyse|prévu|
+|8.3|Robustesse, suivi stable, code, évaluation critique et originalité|Tests, preuves et analyse|Partiel, 23 tests et suivi hybride, 99,2 % de continuité sur le banc uniquement|
+
+
+## Audit complémentaire des cinq pages
+- Page 1, §1.1–1.2 et 2.1. Le choix du sujet est conforme. Les positions et identités déclenchent sortie, disparition et retour. Les sections 2.2 à 2.5 des pages 1 à 3 sont des alternatives.
+- Page 3, §3.1. Aucun justificatif de validation avant développement ni de participation des deux étudiants aux décisions, au code et aux mesures. Toute évolution majeure doit être discutée. Le dépôt ne prouve aucune contribution individuelle.
+- Pages 3–4, §4.1–4.5. src/pipeline.py et src/ui.py relient source, zones et règles. src/storage.py conserve des preuves autour de la décision. Les 23 tests incluent la chaîne complète et un nouvel AVI. Voir TEST_REPORT.md. Le nouvel AVI synthétique ne remplace pas une prise du binôme.
+- Page 4, §5.1–5.3. Référence IoU contre association hybride sur neuf variantes, annotations contrôlées, comparaison des seuils et résolutions. Aucun apprentissage local. Une occultation longue donne une fausse alerte. La généralisation sur vidéos réelles reste à établir.
+- Pages 4–5, §6.1–6.4. Code et reproduction sur GitHub, démonstration de 127,53 s, rapport et présentation dans la distribution. Réaliser en salle un essai étudiant inédit, sans changement du code ni apprentissage. Le paramétrage initial est admis.
+- Page 5, §7 et §8.1–8.3. Rendu exclusivement sur Classroom avec livrables ou liens accessibles. Assistance à la préparation par les guides et 48 questions. La maîtrise individuelle, la présence et le passage réel des deux étudiants restent à démontrer. Les notes peuvent différer.
