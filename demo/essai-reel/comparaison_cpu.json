@@ -1,0 +1,35 @@
+{
+  "images": 293,
+  "device": "CPU",
+  "events": {
+    "IoU": [
+      [
+        2.96,
+        "Attention",
+        "Sortie de la zone"
+      ],
+      [
+        5.8,
+        "Critique",
+        "Disparition après sortie observée"
+      ]
+    ],
+    "Hybride": [
+      [
+        2.96,
+        "Attention",
+        "Sortie de la zone"
+      ],
+      [
+        5.8,
+        "Critique",
+        "Disparition après sortie observée"
+      ],
+      [
+        8.56,
+        "Info",
+        "Retour confirmé dans la zone"
+      ]
+    ]
+  }
+}

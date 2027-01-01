@@ -5,6 +5,10 @@
 - SHA-256 PT 0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1
 - SHA-256 ONNX d32df2dd67489ac906c5755721cf22b572f7c2514e0fd1d8599a06e2fde5ef75
 
+## Essai complémentaire sur vidéo réelle
+
+[Picking Up Cup on a Serving Board](https://www.pexels.com/video/picking-up-cup-on-a-serving-board-7303563/), Cup of Couple, [licence Pexels](https://www.pexels.com/license/). La source externe en 1080 × 1920 à 25 i/s dure 11,72 s. Le dossier demo/essai-reel contient le film du logiciel et les résultats de la séance. L’enregistrement de l’interface est ralenti pour la lecture. Le fichier original reste chez Pexels. Cet exemple unique, choisi après inspection, est distinct des neuf simulations et de la prise étudiante inédite requise en soutenance.
+
 ## Développement
 Le générateur original experiments/scenes.py produit une bouteille sur un comptoir, sans personne. demo/atelier.mp4 contient 225 images, 960 × 540, 15 i/s, 15 s. Le masque opaque entre 4 et 4,85 s simule une occultation. Mouvement intérieur dès 2 s, déplacement vers la sortie dès 6 s, disparition à 8,5 s et retour à 12 s. Les captures et la vidéo commentée proviennent du logiciel exécuté sur cette simulation. Le temps est ralenti et des arrêts facilitent la lecture.
 La photo [coffee](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee) de Rachel Michetti, CC0, vient de [scikit-image v0.24.0](https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/coffee.png). Le test crée un AVI MJPG de 12 vues décalées à 10 i/s en 600 × 400. Ce panoramique artificiel vérifie une nouvelle entrée.

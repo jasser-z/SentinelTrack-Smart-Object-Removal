@@ -2,9 +2,23 @@
 
 Application locale de surveillance d’objets pour le sujet 4, proposition 2.1. L’opérateur désigne un objet détecté et sa zone. SentinelTrack conserve sa trajectoire, différencie une sortie observée d’une perte de visibilité et journalise le retour. Une alerte appelle une vérification humaine.
 
-![Sortie d’une bouteille dans la scène de démonstration](results/exit.png)
+**[Voir la démonstration sur vidéo réelle (28 s)](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.0/Essai_reel_SentinelTrack.mp4)** · [Lecture sur GitHub](demo/essai-reel/Essai_reel_SentinelTrack.mp4) · [Analyse PDF](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.0/Annexe_Essai_Reel.pdf)
 
-[Vidéo commentée](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.0/Demo_SentinelTrack.mp4) · [Version et documents](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/tag/v1.0.0) · [Tests](TEST_REPORT.md) · [Données](docs/DATA.md)
+[![SentinelTrack suit la tasse au moment où une main la soulève du plateau](demo/essai-reel/sortie.jpg)](demo/essai-reel/Essai_reel_SentinelTrack.mp4)
+
+Une main retire une tasse du plateau, la sort du champ puis la repose. SentinelTrack suit la tasse n° 1 et consigne trois événements. La capture du logiciel est ralentie de moitié. Les heures ci-dessous correspondent à la vidéo source de [Cup of Couple sur Pexels](https://www.pexels.com/video/picking-up-cup-on-a-serving-board-7303563/).
+
+| Temps vidéo | Événement |
+|---|---|
+| 2,96 s | La tasse sort de la zone surveillée. |
+| 5,80 s | Le système signale sa disparition après une sortie observée. |
+| 8,56 s | Le suivi hybride confirme le retour de la même piste. |
+
+Sur ces 293 images, le suivi par recouvrement seul détecte la sortie et la disparition. Seul le suivi hybride retrouve la piste au retour. [Comparer les deux méthodes](demo/essai-reel/comparaison_cpu.json) · [Consulter les positions](demo/essai-reel/positions.csv)
+
+![Journal de la tasse n° 1 avec la sortie, la disparition et le retour](demo/essai-reel/journal.jpg)
+
+[Version et documents](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/tag/v1.0.0) · [Tests](TEST_REPORT.md) · [Données](docs/DATA.md)
 
 ## Installation Windows
 
@@ -18,7 +32,13 @@ run_tests.bat
 
 Le profil CPU est portable. Pour une carte NVIDIA avec pilote CUDA 12 compatible, exécuter **install.bat cuda**, puis **run.bat**. Les environnements .cpu et .venv restent séparés. **run.bat cpu** force le CPU. L’application retente sur CPU si CUDA échoue. Sous Windows, vérifier le redistribuable Visual C++ x64 et les autorisations caméra. En ligne de commande Python, installer requirements.txt puis lancer python main.py depuis la racine.
 
-## Premier essai
+## Rejouer le suivi de la tasse
+
+1. Télécharger le [clip original de 11,72 s](https://videos.pexels.com/video-files/7303563/7303563-hd_1080_1920_25fps.mp4) et choisir **Ouvrir une vidéo**. Le film de démonstration montre déjà les annotations.
+2. Garder les réglages hybrides à 640 px, avec une confiance minimale de 0,25. Cliquer sur **＋**, nommer la zone « Plateau » et tracer un rectangle autour de la tasse au repos. Les coins du test sont (188, 530) et (374, 758) dans le repère 506 × 900.
+3. Valider, sélectionner la tasse et démarrer. Dans **Incidents**, comparer les heures au [journal du test](demo/essai-reel/incidents.csv).
+
+## Scénario simulé facultatif hors ligne
 
 1. Cliquer sur **Démo** ou ouvrir un fichier MP4, AVI, MKV ou MOV décodable par OpenCV. **Caméra** utilise le périphérique 0. La première image attend la configuration.
 2. Cliquer sur **＋**. Donner un nom puis choisir deux coins opposés ou les sommets d’un polygone simple. Pour la démo, inclure la bouteille et laisser le tiers droit hors zone. Valider. Les paramètres Absence et Grâce se sauvegardent par zone et résolution. Vérifier la géométrie à chaque changement de caméra.
@@ -53,7 +73,7 @@ La deuxième mesure exige le profil CUDA. Vérifier le champ device. Pour régé
 
 Neuf scènes simulées partagent un générateur. Une occultation longue produit une fausse alerte. Ce banc ne mesure pas la généralisation à une salle réelle. Les objets identiques, l’éclairage changeant, les déplacements de caméra et les petites cibles peuvent perturber l’identité. Le floutage reste imparfait. Obtenir les accords nécessaires et limiter la conservation locale. Aucun transfert automatique.
 
-![Historique local](results/history.png)
+[Vidéo du scénario simulé pour les tests reproductibles](https://github.com/jasser-z/SentinelTrack-Smart-Object-Removal/releases/download/v1.0.0/Demo_SentinelTrack.mp4)
 
 ## Provenance et licence
 
