@@ -1,0 +1,12 @@
+.venv/
+.tools/
+.export/
+tmp/
+data/
+__pycache__/
+*.pyc
+*.zip
+FINAL_SUBMISSION/
+.env
+.pytest_cache/
+.ruff_cache/
